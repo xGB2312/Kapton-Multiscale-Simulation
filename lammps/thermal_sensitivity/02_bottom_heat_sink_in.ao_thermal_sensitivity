@@ -1,0 +1,49 @@
+# AO-only thermal/boundary sensitivity: 02_bottom_heat_sink
+# bottom heat-sink layer thermostatted more strongly
+
+units           real
+atom_style      charge
+boundary        p p f
+read_data       kapton_start.data extra/atom/types 1
+mass            5 15.999
+
+change_box      all z final 0.0 85.0 boundary p p f units box
+
+pair_style      reaxff NULL
+pair_coeff      * * ffield.reax C H N O O
+fix             qeq all qeq/reaxff 1 0.0 10.0 1.0e-6 reaxff
+
+neighbor        2.0 bin
+neigh_modify    every 10 delay 0 check yes
+
+region          lower block EDGE EDGE EDGE EDGE EDGE 3.0 units box
+group           lower region lower
+group           mobile subtract all lower
+group           polymer type 1 2 3 4
+compute         tpoly polymer temp
+compute_modify  tpoly dynamic/dof yes
+
+velocity        mobile create 300.0 83475 mom yes rot yes dist gaussian
+fix             hold lower setforce 0.0 0.0 0.0
+fix             int all nve
+region          sink block EDGE EDGE EDGE EDGE 3.0 10.0 units box
+group           sink region sink
+fix             bath sink langevin 300.0 300.0 25.0 238742 zero yes
+
+region          inject block EDGE EDGE EDGE EDGE 62.0 80.0 units box
+fix             ao all deposit 200 5 20 92345 region inject near 1.5 &
+                vx -0.003 0.003 vy -0.003 0.003 vz -0.080 -0.068 units box
+
+timestep        0.1
+thermo          500
+thermo_style    custom step atoms temp c_tpoly pe etotal press
+thermo_modify   lost ignore
+
+dump            traj all custom 1000 ao_thermal_sensitivity.lammpstrj id type q x y z
+dump_modify     traj element C H N O O
+fix             bonds all reaxff/bonds 1000 ao_thermal_sensitivity_bonds.reaxff
+
+run             6000
+
+write_data      after_ao_thermal_sensitivity.data
+write_dump      all custom after_ao_thermal_sensitivity.xyz id type q x y z

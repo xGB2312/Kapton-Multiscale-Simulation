@@ -1,0 +1,4 @@
+case,status,had_error,polymer_atom_loss,polymer_atom_loss_percent,retained_incident_ao,final_atoms,final_all_temp_K,final_polymer_temp_K,max_all_temp_K,max_polymer_temp_K,final_step
+01_baseline_short,finished,False,75,4.006410256410256,200,1999,4234.6828,770.09302,4476.1331,770.09302,6000
+02_bottom_heat_sink,finished,False,69,3.6858974358974357,200,2003,4532.9226,1068.8681,4614.3865,1068.8681,6000
+03_low_flux,finished,False,105,5.608974358974359,200,1967,2703.8082,848.26232,3338.7432,916.79481,12000

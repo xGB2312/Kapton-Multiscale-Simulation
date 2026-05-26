@@ -1,0 +1,37 @@
+# Kapton amorphous-cell relaxation using LAMMPS pair_style reaxff.
+# Put a validated C/H/N/O force field named ffield.reax in this folder first.
+
+units           real
+atom_style      charge
+boundary        p p p
+read_data       kapton_initial_reax.data
+
+pair_style      reaxff NULL
+pair_coeff      * * ffield.reax C H N O
+fix             qeq all qeq/reaxff 1 0.0 10.0 1.0e-6 reaxff
+
+neighbor        2.0 bin
+neigh_modify    every 10 delay 0 check yes
+
+timestep        0.1
+thermo          500
+thermo_style    custom step temp press density pe etotal
+
+min_style       cg
+minimize        1.0e-4 1.0e-6 1000 10000
+
+velocity        all create 300.0 4928459 mom yes rot yes dist gaussian
+fix             heat all nvt temp 300.0 800.0 100.0
+run             50000
+unfix           heat
+
+fix             densify all npt temp 800.0 800.0 100.0 iso 1.0 1.0 1000.0
+run             100000
+unfix           densify
+
+fix             cool all npt temp 800.0 300.0 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           cool
+
+write_data      kapton_amorphous_relaxed.data
+write_dump      all custom kapton_amorphous_relaxed.xyz id type q x y z

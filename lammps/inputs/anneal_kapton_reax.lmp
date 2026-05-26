@@ -1,0 +1,38 @@
+# Kapton amorphous-cell relaxation template.
+# This input assumes a reactive C/H/N/O force field file named ffield.reax in
+# the same directory. Replace the pair_coeff line with your validated potential.
+
+units           real
+atom_style      charge
+boundary        p p p
+read_data       kapton_initial_reax.data
+
+pair_style      reax/c NULL
+pair_coeff      * * ffield.reax C H N O
+fix             qeq all qeq/reax 1 0.0 10.0 1.0e-6 reax/c
+
+neighbor        2.0 bin
+neigh_modify    every 10 delay 0 check yes
+
+timestep        0.1
+thermo          500
+thermo_style    custom step temp press density pe
+
+min_style       cg
+minimize        1.0e-4 1.0e-6 1000 10000
+
+velocity        all create 300.0 4928459 mom yes rot yes dist gaussian
+fix             nvt1 all nvt temp 300.0 800.0 100.0
+run             50000
+unfix           nvt1
+
+fix             npt1 all npt temp 800.0 800.0 100.0 iso 1.0 1.0 1000.0
+run             100000
+unfix           npt1
+
+fix             cool all npt temp 800.0 300.0 100.0 iso 1.0 1.0 1000.0
+run             200000
+unfix           cool
+
+write_data      kapton_amorphous_relaxed.data
+write_dump      all custom kapton_amorphous_relaxed.xyz id type x y z

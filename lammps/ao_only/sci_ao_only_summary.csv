@@ -1,0 +1,3 @@
+case,status,had_error,initial_polymer_atoms,final_polymer_atoms,polymer_atom_loss,polymer_atom_loss_percent,retained_incident_ao,final_total_atoms,final_step,final_temp_K,final_pe,final_etotal
+rho1p25_main,finished,False,1872,1769,103,5.502136752136752,500,2269,12000,6473.4513,-238934.39,-202831.33
+rho1p35_sensitivity,finished,False,1872,1772,100,5.3418803418803416,500,2272,12000,6672.8711,-237860.67,-200645.43

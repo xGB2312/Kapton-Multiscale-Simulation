@@ -1,0 +1,4 @@
+﻿level,basis,D_thickness,D_modulus,D_yield,D_failure_strain,status,D_composite
+UV_literature_modulus_only,Direct modulus calibration from Qu et al. 2017; other mechanical damage terms kept mild.,0.0,0.09275362318840585,0.1,0.15,defensible lower-bound UV-only level,0.08568840579710146
+UV_working_medium,Current working UV embrittlement level used in LS-DYNA lambda scan; requires sensitivity label.,0.0,0.168,0.242,0.25,accelerated UV aging scenario,0.165
+UV_strong_sensitivity,Upper-bound sensitivity case for stronger UV embrittlement.,0.0,0.2,0.3,0.4,"sensitivity only, not final unless validated",0.225

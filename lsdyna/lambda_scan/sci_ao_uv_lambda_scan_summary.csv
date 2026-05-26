@@ -1,0 +1,8 @@
+﻿case,short_label,lambda,status,warning_count,failed_solid_elements,deleted_nodes,first_failure_time_ms,problem_time_ms,final_kinetic_energy,final_internal_energy,final_energy_ratio
+00_pristine,pristine,,normal,0,0,0,,0.00045096,0.651243,0.000901559,0.999621
+01_AO_only_updated,AO,,normal,0,0,0,,0.00045159,0.654846,0.000733968,0.999775
+02_UV_only_calibrated,UV,,normal,0,0,0,,0.00045169,0.653936,0.00073311,0.999689
+03_AO_UV_additive_lambda0,lambda 0,0.0,normal,0,0,0,,0.00045143,0.656206,0.000644604,0.999757
+04_AO_UV_lambda2p5,lambda 2.5,2.5,normal,0,0,0,,0.00045019,0.656381,0.000634816,0.999761
+05_AO_UV_lambda5p0,lambda 5,5.0,normal,0,0,0,,0.00045093,0.656557,0.000625118,0.999764
+06_AO_UV_lambda10p0,lambda 10,10.0,normal,4,4,1,7.6188e-05,0.00045034,0.655161,0.000722157,0.999801

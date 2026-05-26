@@ -1,0 +1,47 @@
+# Atomic-oxygen bombardment of a relaxed Kapton slab.
+# Run anneal_kapton_reaxff.lmp first, then run this file.
+
+units           real
+atom_style      charge
+boundary        p p f
+read_data       kapton_amorphous_relaxed.data extra/atom/types 1
+mass            5 15.999
+
+# Add vacuum above the polymer so AO atoms can be injected toward a free surface.
+change_box      all z final 0.0 80.0 boundary p p f remap units box
+
+pair_style      reaxff NULL
+pair_coeff      * * ffield.reax C H N O O
+fix             qeq all qeq/reaxff 1 0.0 10.0 1.0e-6 reaxff
+
+neighbor        2.0 bin
+neigh_modify    every 10 delay 0 check yes
+
+# fix deposit requires the whole insertion region to be inside the box.
+# EDGE follows the current box bounds after change_box; the z interval stays
+# in the vacuum layer above the relaxed Kapton surface.
+region          inject block EDGE EDGE EDGE EDGE 62.0 76.0 units box
+region          lower block EDGE EDGE EDGE EDGE EDGE 4.0 units box
+group           lower region lower
+group           mobile subtract all lower
+
+velocity        mobile create 300.0 83475 mom yes rot yes dist gaussian
+fix             hold lower setforce 0.0 0.0 0.0
+fix             int all nve
+fix             bath mobile langevin 300.0 300.0 100.0 238742 zero yes
+
+# 8 km/s is approximately 0.08 Angstrom/fs in real units.
+fix             ao all deposit 500 5 20 92345 region inject near 1.5 vx -0.005 0.005 vy -0.005 0.005 vz -0.090 -0.070 units box
+
+timestep        0.1
+thermo          500
+thermo_style    custom step atoms temp pe etotal press
+thermo_modify   lost ignore
+dump            traj all custom 1000 kapton_ao_bombard.lammpstrj id type q x y z
+dump_modify     traj element C H N O O
+fix             bonds all reaxff/bonds 1000 kapton_ao_bonds.reaxff
+
+run             12000
+
+write_data      kapton_after_ao.data
+write_dump      all custom kapton_after_ao.xyz id type q x y z

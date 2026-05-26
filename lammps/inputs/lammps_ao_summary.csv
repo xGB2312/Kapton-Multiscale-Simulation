@@ -1,0 +1,4 @@
+﻿file,atoms,atom_types,C,H,N,O_polymer,O_AO,z_min,z_max
+kapton_initial_reax.data,1872,4,1056,480,96,240,0,0.031996,36.055188
+kapton_amorphous_relaxed.data,1872,4,1056,480,96,240,0,2.3522227475446797,33.701402628250804
+kapton_after_ao.data,2280,5,1019,444,93,227,497,0.04450906176457183,79.9139736471039

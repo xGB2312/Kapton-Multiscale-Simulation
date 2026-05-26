@@ -1,0 +1,9 @@
+﻿case,lambda,status,warnings,failed_solid_elements,deleted_nodes,first_failure_time_ms
+00_pristine,,normal,0,0,0,
+01_AO_only,,normal,0,0,0,
+02_UV_conservative,,normal,0,0,0,
+03_AO_UV_lambda0,0.0,normal,0,0,0,
+04_AO_UV_lambda5,5.0,normal,0,0,0,
+05_AO_UV_lambda10,10.0,normal,0,0,0,
+06_AO_UV_lambda15,15.0,normal,0,0,0,
+07_AO_UV_lambda20,20.0,normal,0,0,0,
